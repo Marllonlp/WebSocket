@@ -1,0 +1,89 @@
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----------------< [0;36mcom.exemplo:monitoramento-climatico[0;1m >-----------------[m
+[[1;34mINFO[m] [1mBuilding monitoramento-climatico 0.0.1-SNAPSHOT[m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m>>> [0;32mspring-boot-maven-plugin:3.3.5:run[m [1m(default-cli)[0;1m > [0;1mtest-compile[m @ [36mmonitoramento-climatico[0;1m >>>[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mmonitoramento-climatico[0;1m ---[m
+[[1;34mINFO[m] Copying 0 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:compile[m [1m(default-compile)[m @ [36mmonitoramento-climatico[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36mmonitoramento-climatico[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/marlon/Documentos/Faculdade/Sistemas Distribuidos/monitoramento-climatico/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mmonitoramento-climatico[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m<<< [0;32mspring-boot-maven-plugin:3.3.5:run[m [1m(default-cli)[0;1m < [0;1mtest-compile[m @ [36mmonitoramento-climatico[0;1m <<<[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mspring-boot-maven-plugin:3.3.5:run[m [1m(default-cli)[m @ [36mmonitoramento-climatico[0;1m ---[m
+[[1;34mINFO[m] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-04-13T08:40:58.649-03:00  INFO 45701 --- [           main] o.e.MonitoramentoClimaticoApplication    : Starting MonitoramentoClimaticoApplication using Java 17.0.18 with PID 45701 (/home/marlon/Documentos/Faculdade/Sistemas Distribuidos/monitoramento-climatico/target/classes started by marlon in /home/marlon/Documentos/Faculdade/Sistemas Distribuidos/monitoramento-climatico)
+2026-04-13T08:40:58.653-03:00  INFO 45701 --- [           main] o.e.MonitoramentoClimaticoApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-04-13T08:40:59.401-03:00  INFO 45701 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-04-13T08:40:59.415-03:00  INFO 45701 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-13T08:40:59.415-03:00  INFO 45701 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-04-13T08:40:59.456-03:00  INFO 45701 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-13T08:40:59.457-03:00  INFO 45701 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 762 ms
+2026-04-13T08:40:59.676-03:00  INFO 45701 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-04-13T08:40:59.818-03:00  INFO 45701 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-04-13T08:40:59.820-03:00  INFO 45701 --- [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Starting...
+2026-04-13T08:40:59.822-03:00  INFO 45701 --- [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@52d6d273]]
+2026-04-13T08:40:59.822-03:00  INFO 45701 --- [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Started.
+2026-04-13T08:40:59.829-03:00  INFO 45701 --- [           main] o.e.MonitoramentoClimaticoApplication    : Started MonitoramentoClimaticoApplication in 1.473 seconds (process running for 1.72)
+2026-04-13T08:41:00.943-03:00  INFO 45701 --- [MessageBroker-1] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=São Paulo, temperatura=19.1, descricao=Neblina, horario=08:41:00]
+2026-04-13T08:41:05.050-03:00  INFO 45701 --- [MessageBroker-2] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=São Paulo, temperatura=19.1, descricao=Neblina, horario=08:41:05]
+2026-04-13T08:41:10.050-03:00  INFO 45701 --- [MessageBroker-3] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Rio de Janeiro, temperatura=24.4, descricao=Parcialmente nublado, horario=08:41:10]
+2026-04-13T08:41:12.833-03:00  INFO 45701 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-13T08:41:12.833-03:00  INFO 45701 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-13T08:41:12.834-03:00  INFO 45701 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-04-13T08:41:15.050-03:00  INFO 45701 --- [MessageBroker-2] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Rio de Janeiro, temperatura=24.4, descricao=Parcialmente nublado, horario=08:41:15]
+2026-04-13T08:41:20.050-03:00  INFO 45701 --- [MessageBroker-3] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=São Paulo, temperatura=19.1, descricao=Neblina, horario=08:41:20]
+2026-04-13T08:41:25.050-03:00  INFO 45701 --- [MessageBroker-6] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Curitiba, temperatura=16.8, descricao=Parcialmente nublado, horario=08:41:25]
+2026-04-13T08:41:30.049-03:00  INFO 45701 --- [MessageBroker-4] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Belo Horizonte, temperatura=20.6, descricao=Parcialmente nublado, horario=08:41:30]
+2026-04-13T08:41:35.050-03:00  INFO 45701 --- [MessageBroker-2] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Brasília, temperatura=19.6, descricao=Parcialmente nublado, horario=08:41:35]
+2026-04-13T08:41:40.051-03:00  INFO 45701 --- [MessageBroker-1] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=São Paulo, temperatura=19.1, descricao=Neblina, horario=08:41:40]
+2026-04-13T08:41:45.050-03:00  INFO 45701 --- [MessageBroker-6] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Vianópolis, temperatura=20.5, descricao=Parcialmente nublado, horario=08:41:45]
+2026-04-13T08:41:50.051-03:00  INFO 45701 --- [MessageBroker-7] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Goiânia, temperatura=22.6, descricao=Parcialmente nublado, horario=08:41:50]
+2026-04-13T08:41:55.051-03:00  INFO 45701 --- [MessageBroker-8] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Recife, temperatura=27.0, descricao=Parcialmente nublado, horario=08:41:55]
+2026-04-13T08:41:59.809-03:00  INFO 45701 --- [MessageBroker-3] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[1 current WS(1)-HttpStream(0)-HttpPoll(0), 1 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(1)-CONNECTED(1)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 6, active threads = 0, queued tasks = 0, completed tasks = 6], outboundChannel[pool size = 10, active threads = 0, queued tasks = 0, completed tasks = 10], sockJsScheduler[pool size = 8, active threads = 1, queued tasks = 3, completed tasks = 22]
+2026-04-13T08:42:00.066-03:00  INFO 45701 --- [MessageBroker-5] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Salvador, temperatura=25.5, descricao=Trovoada, horario=08:42:00]
+2026-04-13T08:42:05.052-03:00  INFO 45701 --- [MessageBroker-6] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Salvador, temperatura=25.5, descricao=Trovoada, horario=08:42:05]
+2026-04-13T08:42:10.050-03:00  INFO 45701 --- [MessageBroker-7] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Salvador, temperatura=25.5, descricao=Trovoada, horario=08:42:10]
+2026-04-13T08:42:15.052-03:00  INFO 45701 --- [MessageBroker-1] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Curitiba, temperatura=16.8, descricao=Parcialmente nublado, horario=08:42:15]
+2026-04-13T08:42:20.050-03:00  INFO 45701 --- [MessageBroker-3] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=São Paulo, temperatura=19.1, descricao=Neblina, horario=08:42:20]
+2026-04-13T08:42:25.051-03:00  INFO 45701 --- [MessageBroker-4] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Brasília, temperatura=19.6, descricao=Parcialmente nublado, horario=08:42:25]
+2026-04-13T08:42:30.050-03:00  INFO 45701 --- [MessageBroker-2] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Salvador, temperatura=25.5, descricao=Trovoada, horario=08:42:30]
+2026-04-13T08:42:35.053-03:00  INFO 45701 --- [MessageBroker-1] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Porto Alegre, temperatura=21.6, descricao=Parcialmente nublado, horario=08:42:35]
+2026-04-13T08:42:40.050-03:00  INFO 45701 --- [MessageBroker-5] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Rio de Janeiro, temperatura=24.4, descricao=Parcialmente nublado, horario=08:42:40]
+2026-04-13T08:42:45.051-03:00  INFO 45701 --- [MessageBroker-6] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Rio de Janeiro, temperatura=24.4, descricao=Parcialmente nublado, horario=08:42:45]
+2026-04-13T08:42:50.049-03:00  INFO 45701 --- [MessageBroker-7] org.example.service.ClimaScheduler       : Enviado para /topic/clima -> ClimaMessage[cidade=Belo Horizonte, temperatura=20.6, descricao=Parcialmente nublado, horario=08:42:50]
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;31mBUILD FAILURE[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  01:57 min
+[[1;34mINFO[m] Finished at: 2026-04-13T08:42:54-03:00
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;31mERROR[m] Failed to execute goal [32morg.springframework.boot:spring-boot-maven-plugin:3.3.5:run[m [1m(default-cli)[m on project [36mmonitoramento-climatico[m: [1;31mProcess terminated with exit code: 137[m -> [1m[Help 1][m
+[[1;31mERROR[m] 
+[[1;31mERROR[m] To see the full stack trace of the errors, re-run Maven with the [1m-e[m switch.
+[[1;31mERROR[m] Re-run Maven using the [1m-X[m switch to enable full debug logging.
+[[1;31mERROR[m] 
+[[1;31mERROR[m] For more information about the errors and possible solutions, please read the following articles:
+[[1;31mERROR[m] [1m[Help 1][m http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

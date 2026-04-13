@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Climático em Tempo Real</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        header {
+            background: #1f2937;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 16px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .status.conectado {
+            background: #16a34a;
+        }
+
+        .status.desconectado {
+            background: #dc2626;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-connect {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-disconnect {
+            background: #6b7280;
+            color: white;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            border-radius: 14px;
+            padding: 18px;
+            color: white;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .frio {
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+        }
+
+        .ameno {
+            background: linear-gradient(135deg, #059669, #34d399);
+        }
+
+        .quente {
+            background: linear-gradient(135deg, #dc2626, #fb923c);
+        }
+
+        .cidade {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .temperatura {
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+
+        .descricao, .horario {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .empty {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            color: #555;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Monitoramento de Temperatura em Tempo Real</h1>
+    <p>WebSocket + STOMP + SockJS + Spring Boot</p>
+</header>
+
+<div class="container">
+    <div class="topbar">
+        <div id="status" class="status desconectado">Desconectado</div>
+
+        <div class="actions">
+            <button class="btn-connect" onclick="connect()">Conectar</button>
+            <button class="btn-disconnect" onclick="disconnect()">Desconectar</button>
+        </div>
+    </div>
+
+    <div id="dashboard" class="dashboard">
+        <div id="emptyMessage" class="empty">
+            Nenhum dado recebido ainda. Conecte-se ao servidor para iniciar.
+        </div>
+    </div>
+</div>
+
+<script>
+    let stompClient = null;
+    const cardsPorCidade = new Map();
+
+    function atualizarStatus(conectado) {
+        const status = document.getElementById('status');
+        status.textContent = conectado ? 'Conectado' : 'Desconectado';
+        status.className = 'status ' + (conectado ? 'conectado' : 'desconectado');
+    }
+
+    function connect() {
+        if (stompClient && stompClient.connected) {
+            return;
+        }
+
+        const socket = new SockJS('/ws-clima');
+        stompClient = Stomp.over(socket);
+        stompClient.debug = null;
+
+        stompClient.connect({}, function () {
+            atualizarStatus(true);
+
+            stompClient.subscribe('/topic/clima', function (mensagem) {
+                const clima = JSON.parse(mensagem.body);
+                renderizarOuAtualizarCard(clima);
+            });
+        }, function () {
+            atualizarStatus(false);
+        });
+    }
+
+    function disconnect() {
+        if (stompClient !== null) {
+            stompClient.disconnect(function () {
+                atualizarStatus(false);
+            });
+        } else {
+            atualizarStatus(false);
+        }
+    }
+
+    function classeTemperatura(temp) {
+        if (temp < 20) return 'frio';
+        if (temp >= 30) return 'quente';
+        return 'ameno';
+    }
+
+    function renderizarOuAtualizarCard(clima) {
+        const dashboard = document.getElementById('dashboard');
+        const emptyMessage = document.getElementById('emptyMessage');
+
+        if (emptyMessage) {
+            emptyMessage.remove();
+        }
+
+        const classe = classeTemperatura(clima.temperatura);
+        let card = cardsPorCidade.get(clima.cidade);
+
+        if (!card) {
+            card = document.createElement('div');
+            dashboard.appendChild(card);
+            cardsPorCidade.set(clima.cidade, card);
+        }
+
+        card.className = 'card ' + classe;
+        card.innerHTML = `
+            <div class="cidade">${clima.cidade}</div>
+            <div class="temperatura">${clima.temperatura.toFixed(1)} °C</div>
+            <div class="descricao">Condição: ${clima.descricao}</div>
+            <div class="horario">Atualizado às: ${clima.horario}</div>
+        `;
+    }
+
+    window.addEventListener('load', connect);
+</script>
+
+</body>
+</html>
